@@ -24,6 +24,7 @@ const pages: Record<string, string> = {
   "/bad-feed-base": feed(entry('<link href="https://publisher.example/article-1"/>') + entry('<link href="article-2"/>'), ' xml:base="http://"'),
   "/only-bad": feed(entry('<link href="http://"/>')),
   "/fragments": feed(entry('<link href="notes#first"/>') + entry('<link href="notes#second"/>'), ' xml:base="https://publisher.example/"'),
+  "/rss/lowercase-date.xml": `<rss version="2.0"><channel><title>Journal</title><item><title>Research</title><link>https://publisher.example/paper</link><pubdate>2026-10-30T00:00:00Z</pubdate></item></channel></rss>`,
 };
 const server = http.createServer((req, res) => {
   if (req.url === "/old/feed.xml" || req.url === "/old/rss.xml") {
@@ -64,6 +65,10 @@ test("relative Atom links use the final document URL after redirects", async () 
 
 test("relative RSS item links resolve against the final document URL; absolute ones are kept", async () => {
   assert.deepEqual((await read("/old/rss.xml")).map((item) => item.url), [root + "/blog/zh/posts/release/", "https://publisher.example/post"]);
+});
+
+test("RSS publication dates accept lowercase pubdate used by Frontiers", async () => {
+  assert.equal((await read("/rss/lowercase-date.xml"))[0]!.publishedAt?.toISOString(), "2026-10-30T00:00:00.000Z");
 });
 
 test("absolute alternate links and the first-link fallback keep working", async () => {
