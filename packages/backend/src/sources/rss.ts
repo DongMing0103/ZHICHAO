@@ -153,19 +153,14 @@ export function isTeaser(text: string): boolean {
  * page; an entry without a page has none. A short text is taken for a summary, unless the source
  * declares its summary to be the body.
  */
-function feedText(title: string, bodyHtml: string | null, summaryText: string | null, source: SourceRow, hasPage = true, plainBody: string | null = null): Pick<Candidate, "excerpt" | "bodyHtml" | "bodyText" | "bodyStatus"> {
-  // The teaser test reads the text as the feed shipped it: a notice is a teaser mark, and stripping it must not
-  // turn a short teaser into a body a source declared whole.
-  const rawText = bodyHtml ? collapseWhitespace(plainBody ?? stripTags(bodyHtml)) : null;
-  const teaser = !!rawText && readsWhole(source) && isTeaser(rawText);
-  const notice = closingNotice(title);
-  const html = bodyHtml ? withoutNoticeBlock(bodyHtml, notice) : null;
-  // Each text is cleaned once, from what the feed shipped: text read from html that already lost its notice block is
-  // not cleaned again, so the story's own last sentence cannot pass for a second notice.
-  const bodyText = rawText === null ? null : plainBody === null && html !== bodyHtml ? collapseWhitespace(stripTags(html!)) : withoutNotice(rawText, notice);
-  const summary = summaryText === null ? null : withoutNotice(collapseWhitespace(summaryText), notice) || null;
-  // A feed that ships nothing but the notice leaves no teaser text to stand in, so there is no excerpt either.
-  const excerpt = summary !== null ? summary.slice(0, 2000) : teaser ? bodyText || null : null;
+
+function feedText(bodyHtml: string | null, summaryText: string | null, source: SourceRow, hasPage = true, plainBody: string | null = null): Pick<Candidate, "excerpt" | "bodyHtml" | "bodyText" | "bodyStatus"> {
+  const bodyText = bodyHtml ? collapseWhitespace(plainBody ?? stripTags(bodyHtml)) : null;
+  const teaser = !!bodyText && readsWhole(source) && isTeaser(bodyText);
+  const excerpt = summaryText !== null ? collapseWhitespace(summaryText).slice(0, 2000)
+    : bodyText && (teaser || source.config.feedContentIsSummary === true) ? collapseWhitespace(bodyText).slice(0, 2000) : null;
+  // Some feeds put an abstract in content; it must not stand in for the licensed article text.
+  if (source.config.feedContentIsSummary === true) return { excerpt, bodyHtml: null, bodyText: null, bodyStatus: hasPage ? "pending" : "none" };
   return !source.config.detail?.bodyUrlSuffix && bodyText && (bodyText.length > 280 || source.config.summaryIsBody === true) && !teaser
     ? { excerpt, bodyHtml: html, bodyText, bodyStatus: "ok" }
     : { excerpt, bodyHtml: null, bodyText: null, bodyStatus: hasPage ? "pending" : "none" };
