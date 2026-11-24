@@ -8,9 +8,7 @@
     {
       "key": "field",
       "name": "技术方向",
-      "blurb": "按技术方向深挖: Agent、多模态、具身智能",
-      "name": "公司与机构",
-      "blurb": "按 AI 公司与心理咨询机构追踪动态"
+      "blurb": "按 AI 公司与心理咨询机构追踪动态、按技术方向深挖: Agent、多模态、具身智能"
     },
     {
       "key": "field",
@@ -46,7 +44,7 @@
       "aliases": [
         "DeepMind"
       ],
-      "definition": "Gemini、Veo 等模型进展，DeepMind 前沿研究，以及 Google 各条产品线的 AI 更新。"
+      "definition": "Gemini、Veo 等模型进展、DeepMind 前沿研究，以及 Google 各条产品线的 AI 更新。"
     },
     {
       "slug": "deepseek",
@@ -418,7 +416,7 @@
       "name": "Physical Intelligence",
       "group": "company",
       "entityId": "physical-intelligence",
-      "definition": "具身智能研究机构 Physical Intelligence（π）的通用机器人基础模型与论文发布。"
+      "definition": "具身智能研究机构 Physical Intelligence(π)的通用机器人基础模型与论文发布。"
     },
     {
       "slug": "world-labs",
@@ -442,7 +440,7 @@
       "name": "Safe Superintelligence",
       "group": "company",
       "entityId": "safe-superintelligence",
-      "definition": "Ilya Sutskever 联合创立的 Safe Superintelligence（SSI）的融资、算力与研究动向。"
+      "definition": "Ilya Sutskever 联合创立的 Safe Superintelligence(SSI)的融资、算力与研究动向。"
     },
     {
       "slug": "waymo",
@@ -554,7 +552,7 @@
       "tags": [
         "具身智能"
       ],
-      "definition": "装进机器人身体里的 AI，涵盖人形机器人、具身基础模型与真实场景操控。"
+      "definition": "装进机器人身体里的 AI,涵盖人形机器人、具身基础模型与真实场景操控。"
     },
     {
       "slug": "on-device",
@@ -708,9 +706,6 @@
       "tags": [
         "政策/监管"
       ],
-<<<<<<< HEAD
-      "definition": "各国关于 AI 的法规立法、算力与模型出口管制，以及全球治理动向。"
-=======
       "definition": "AI 相关的政策法规与政府监管：立法进展、出口管制与全球治理。"
     },
     {
@@ -855,7 +850,6 @@
         "心理科普"
       ],
       "definition": "面向公众的循证科普与咨询过程解释。"
->>>>>>> bab85ba (chore: 整合原作者最新代码并保留本地配置)
     }
   ]
 }
